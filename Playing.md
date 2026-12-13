@@ -161,3 +161,33 @@ frame). Each `[section]` is one; `on=0` turns it off. `expect=` lines check the 
 ones the patch was made for, so a patch for another release of the disc is left out.
 `tdort.log` says what was applied. No patches come with 3DO to PC yet. The format is in the
 [README](https://github.com/plebsters/3DOtoPC#patches-and-cheats-patchescfg).
+
+## HD texture packs
+
+> **Experimental:** new, and tried mostly on Escape from Monster Manor. Some games may have
+> pictures that aren't replaced, or that look out of place. **HD textures** in the pause menu
+> switches the pack off at any time.
+
+A pack swaps a game's pictures (walls, sprites, menus) for finer ones when you play at Detail
+2× or more (F12). The launcher makes one for you: right-click a game → **HD textures…** →
+**Make an HD texture pack**. It reads the game's pictures from its files and upscales each 4×
+with an AI upscaler (Real-ESRGAN, on your graphics card; *Smooth* works without one). Then
+press **Play now**: it sets Detail 4× for you. **HD textures** in the pause menu turns the
+pack off and on, to compare.
+
+Some pictures are only made while the game runs: **Play and collect more**, play the parts
+you want covered, and come back to upscale the new pictures. A game made by an older 3DO to
+PC is updated first (saves kept).
+
+Everything happens on your PC. By hand, without the launcher:
+
+1. `"3DO to PC CLI" textures <game folder>` saves the pictures in the disc files to
+   `textures\dump`; playing with that folder there adds each new picture the game draws.
+2. Upscale them into `textures\` with `tools\hd\upscale_textures.py` (an AI upscaler, on the
+   CPU), or paint your own: same file names, any size, with the `.plut`/`.rows` files beside
+   them copied too.
+3. Play at Detail 2× to 4×.
+
+Movies, and pictures a game draws pixel by pixel, aren't replaced. Packs made from your
+discs are the game's art: keep them to yourself. Details in the
+[README](https://github.com/plebsters/3DOtoPC#hd-texture-packs).
